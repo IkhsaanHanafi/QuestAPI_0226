@@ -1,12 +1,13 @@
 package com.example.perte11.modeldata
 
-import com.google.gson.annotations.SerializedName
+import kotlinx.serialization.Serializable
 
+@Serializable
 data class DataSiswa(
     val id: Int = 0,
-    val nama: String = "",
-    val alamat: String = "",
-    @SerializedName("telepon") val telpon: String = ""
+    val nama: String? = "",
+    val alamat: String? = "",
+    val telepon: String? = ""
 )
 
 data class UIStateSiswa(
@@ -18,12 +19,24 @@ data class DetailSiswa(
     val id: Int = 0,
     val nama: String = "",
     val alamat: String = "",
-    val telpon: String = ""
+    val telepon: String = ""
 )
 
 fun DetailSiswa.toDataSiswa(): DataSiswa = DataSiswa(
     id = id,
     nama = nama,
     alamat = alamat,
-    telpon = telpon
+    telepon = telepon
+)
+
+fun DataSiswa.toUIStateSiswa(isEntryValid: Boolean = false): UIStateSiswa = UIStateSiswa(
+    detailSiswa = this.toDetailSiswa(),
+    isEntryValid = isEntryValid
+)
+
+fun DataSiswa.toDetailSiswa(): DetailSiswa = DetailSiswa(
+    id = id,
+    nama = nama ?: "",
+    alamat = alamat ?: "",
+    telepon = telepon ?: ""
 )

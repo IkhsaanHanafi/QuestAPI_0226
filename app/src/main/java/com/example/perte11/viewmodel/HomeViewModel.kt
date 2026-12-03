@@ -1,6 +1,5 @@
 package com.example.perte11.viewmodel
 
-import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -9,15 +8,17 @@ import androidx.lifecycle.viewModelScope
 import com.example.perte11.modeldata.DataSiswa
 import com.example.perte11.repositori.RepositoryDataSiswa
 import kotlinx.coroutines.launch
+import retrofit2.HttpException
+import java.io.IOException
 
 sealed interface StatusUiSiswa {
-    data class Success(val siswa: List<DataSiswa>) : StatusUiSiswa
+    data class Success(val siswa: List<DataSiswa> = listOf()) : StatusUiSiswa
     object Error : StatusUiSiswa
     object Loading : StatusUiSiswa
 }
 
 class HomeViewModel(private val repositoryDataSiswa: RepositoryDataSiswa) : ViewModel() {
-    var statusUiSiswa: StatusUiSiswa by mutableStateOf(StatusUiSiswa.Loading)
+    var listSiswa: StatusUiSiswa by mutableStateOf(StatusUiSiswa.Loading)
         private set
 
     init {
@@ -26,11 +27,12 @@ class HomeViewModel(private val repositoryDataSiswa: RepositoryDataSiswa) : View
 
     fun loadSiswa() {
         viewModelScope.launch {
-            statusUiSiswa = StatusUiSiswa.Loading
-            statusUiSiswa = try {
+            listSiswa = StatusUiSiswa.Loading
+            listSiswa = try {
                 StatusUiSiswa.Success(repositoryDataSiswa.getDataSiswa())
-            } catch (e: Exception) {
-                Log.e("API_ERROR", "${e.javaClass.simpleName}: ${e.message}", e)
+            } catch (e: IOException) {
+                StatusUiSiswa.Error
+            } catch (e: HttpException) {
                 StatusUiSiswa.Error
             }
         }
