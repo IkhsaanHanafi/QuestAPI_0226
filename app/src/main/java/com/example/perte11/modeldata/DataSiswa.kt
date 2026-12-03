@@ -1,12 +1,16 @@
 package com.example.perte11.modeldata
 
+import com.google.gson.annotations.SerializedName
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
 @Serializable
 data class DataSiswa(
-    val id: Int = 0,
-    val nama: String? = "",
-    val alamat: String? = "",
+    @SerializedName("id") @SerialName("id") val id: Int = 0,
+    @SerializedName("nama") @SerialName("nama") val nama: String? = "",
+    @SerializedName("alamat") @SerialName("alamat") val alamat: String? = "",
+    @SerializedName(value = "telpon", alternate = ["telepon"])
+    @SerialName("telepon")
     val telepon: String? = ""
 )
 
